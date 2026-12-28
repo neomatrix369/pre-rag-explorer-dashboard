@@ -12,7 +12,7 @@ jobs:
   nightly-tests-node:
     name: Node tests + coverage (nightly snapshot)
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * *'
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,7 +44,7 @@ jobs:
   nightly-complexity:
     name: Complexity report (nightly snapshot)
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * *'
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     env:
       COMPLEXITY_NODE_WORKSPACES: '.'
     steps:
@@ -70,7 +70,7 @@ jobs:
   mutation-tests-node:
     name: Mutation testing — Node (Stryker)
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 1,15 * *'
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -94,7 +94,7 @@ jobs:
   trufflehog-full:
     name: TruffleHog (full git history)
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * *'
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     steps:
       - uses: actions/checkout@v4
         with:
@@ -109,7 +109,7 @@ jobs:
   sbom:
     name: SBOM + license compliance
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * 1'
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     steps:
       - uses: actions/checkout@v4
       - uses: anchore/sbom-action@v0.17.0
@@ -136,7 +136,7 @@ jobs:
   crash-override:
     name: Crash Override — Chalk (SBOM + SAST + secrets)
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * 1'
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     permissions:
       id-token: write
       contents: read
@@ -173,7 +173,7 @@ jobs:
   # ── B — Supply chain: Meterian SCA + license ──────────────────────────────────
   meterian:
     name: Meterian SCA + license (nightly)
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * 1'
     steps:
       - uses: actions/checkout@v4
@@ -187,7 +187,7 @@ jobs:
   # ── B — Supply chain: Container image scan ────────────────────────────────────
   container-scan:
     name: Container scan (Trivy image)
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 * * 1'
     steps:
       - uses: actions/checkout@v4

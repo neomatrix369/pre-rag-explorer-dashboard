@@ -10,7 +10,7 @@ on:
 
 jobs:
   quality-gates:
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
 
     steps:
       # Full history required: gitleaks-action scans PRs with git log base^..head
@@ -70,7 +70,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   docker-build:
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     needs: quality-gates
 
     steps:

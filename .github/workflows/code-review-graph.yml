@@ -8,7 +8,7 @@ on:
 jobs:
   update-graph:
     name: Build / update knowledge graph
-    runs-on: ubuntu-latest
+    runs-on: celesto-micro
     steps:
       - uses: actions/checkout@v4
         with:
